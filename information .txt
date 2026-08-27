@@ -1,0 +1,106 @@
+application uses two input data files:
+Wildfire_POC_100_Assets.csv
+Wildfire_Hazard_Features_100_Assets.csv
+
+What is Wildfire_POC_100_Assets.csv?
+
+This is the synthetic asset information dataset.
+
+It represents the list of properties or locations belonging to the clients. 
+In insurance terms, this is similar to a simplified property exposure dataset or 
+Statement of Values (SOV).
+It answers:
+Which assets are being assessed, 
+where are the assets located, 
+and what basic characteristics do the assets have?
+
+Wildfire_Hazard_Features_100_Assets.csv
+This file contains the synthetic wildfire conditions associated with every asset.
+
+
+score is calculated from five synthetic wildfire hazard features stored in:Wildfire_Hazard_Features_100_Assets.csv
+
+For asset A001, the feature values are:
+Burn Probability = 71
+Fire History     = 21
+Slope Score      = 25
+Fuel Load        = 82
+Response Score   = 58
+
+demo uses this transparent weighted formula:
+Hazard Score =
+(0.45 × Burn Probability)
++ (0.20 × Fire History)
++ (0.15 × Slope Score)
++ (0.10 × Fuel Load)
++ (0.10 × Response Risk Score)
+
+The weights add up to 100%:45% + 20% + 15% + 10% + 10% = 100%
+
+Response Score is converted first
+
+In my dataset 
+Response Score = 58
+The Response Score represents fire-response capability:
+1.    Higher Response Score = better response capability
+2.    Lower Response Score = poorer response capability
+
+Good response capability should reduce risk. Therefore, code converts it into a risk-oriented value:
+Response Risk Score = 100 - Response Score
+Response Risk Score = 100 - 58 = 42
+
+every input follows the same direction: Higher value = higher hazard contribution
+
+Calculate each weighted contribution
+Burn Probability = 71
+Weight = 45%
+Contribution = 71 × 0.45 = 31.95 likewise for all then add all contribution 
+Hazard Score = 31.95 + 4.20 + 3.75 + 8.20 + 4.20 = 52.30
+Wildfire Hazard Score = 52.30 out of 100
+
+The current weights are assumptions for the demonstration 
+(In a real project, the weights should not be chosen randomly. 
+The team finds or calibrates them using real wildfire observations, 
+expert knowledge, historical damage/claims data, and model validation.)
+
+
+In the Asset dropdown
+The “Low” in A023 | Low | $3M means Business Criticality, not the calculated wildfire hazard band.
+
+What does Low Business Criticality mean?
+
+It means the synthetic asset is assumed to have lower importance to the client’s business operations 
+compared with Medium- or High-criticality assets.
+
+Business Criticality = How important the asset is to business operations
+
+What is the Business Criticality Multiplier?
+
+The Business Criticality Multiplier is an adjustment factor used to increase or decrease 
+the base risk score according to how important the selected asset is to the client’s operations.
+
+
+
+
+Factors that could influence Response Risk in a real project include:
+
+Distance to the nearest fire station
+Estimated fire-service response time
+Availability of professional firefighters
+Availability and distance of fire hydrants
+Road accessibility
+Fire-suppression resources
+Local protection class
+Availability of multiple response stations
+Water-supply reliability
+
+The original scoring guide identifies fire stations, hydrants, 
+response time and fire-suppression context as potentially 
+relevant wildfire protection/response features.
+
+Response Score = Fire-response capability
+Higher Response Score = Better response capability
+Lower Response Score = Poorer response capability
+
+How quickly and effectively emergency services may be able
+to respond after a wildfire threatens the asset.

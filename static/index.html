@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Global Peril Diagnostics</title>
+<style>
+:root{--p:#0f4c5c;--d:#0b3e4c;--l:#e9f3f5;--a:#e76f51;--bg:#f4f7fa;--t:#1f2937;--m:#64748b;--b:#dbe3ea;--low:#2e8b57;--medium:#d89b00;--high:#e76f51;--critical:#b91c1c}*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial;background:var(--bg);color:var(--t)}header{padding:36px 6%;background:linear-gradient(135deg,var(--p),#193f59);color:white}header h1{margin:0 0 8px}.badge{display:inline-block;margin-top:16px;padding:7px 14px;border-radius:20px;background:#ffffff26}main{width:min(1240px,92%);margin:32px auto}.panel,.card{background:white;border:1px solid var(--b);border-radius:14px;box-shadow:0 7px 24px #0f172a0f}.panel{padding:24px}.selection{display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr;gap:18px;align-items:end}label{display:block;margin-bottom:7px;font-weight:600}select,button{width:100%;min-height:46px;padding:11px 12px;border-radius:8px;font-size:15px}select{border:1px solid var(--b);background:white}button{border:0;background:var(--p);color:white;font-weight:700}button:disabled,select:disabled{opacity:.55}.hidden{display:none}.message{margin-top:15px;color:#991b1b}.summary{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:24px}.card{min-height:120px;padding:20px;position:relative;transition:.22s ease}.card:hover{transform:translateY(-5px);border-color:var(--p);box-shadow:0 14px 30px #0f4c5c2b}.label{color:var(--m);font-size:13px;font-weight:700;text-transform:uppercase}.value{margin-top:10px;font-size:22px;font-weight:750}.info{position:absolute;right:13px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--p);color:white;text-align:center;line-height:22px;font-weight:800;cursor:help}.tooltip{display:none;position:absolute;right:8px;top:40px;width:300px;padding:12px;background:#102f3b;color:white;border-radius:8px;font-size:12px;line-height:1.45;z-index:10;box-shadow:0 8px 20px #0004}.info:hover+.tooltip{display:block}.pill{display:inline-block;margin-top:10px;padding:7px 13px;border-radius:999px;color:white;font-weight:700}.risk-low{background:var(--low)}.risk-medium{background:var(--medium)}.risk-high{background:var(--high)}.risk-critical{background:var(--critical)}.details{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}.detail{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #edf2f7}.driver{display:flex;justify-content:space-between;padding:14px;margin-bottom:12px;background:var(--l);border-radius:8px}.rank{display:inline-flex;width:26px;height:26px;margin-right:9px;align-items:center;justify-content:center;border-radius:50%;background:var(--p);color:white}.top-table{width:100%;border-collapse:collapse}.top-table th,.top-table td{padding:12px;text-align:left;border-bottom:1px solid #e5e7eb}.top-table th{background:var(--p);color:white}.formula,.disclaimer{margin-top:20px;padding:18px;border-radius:10px}.formula{background:#f0f9ff}.disclaimer{border-left:4px solid var(--a);background:#fff7ed;color:#7c2d12}
+.feature {
+    margin-bottom: 22px;
+}
+
+.feature:last-child {
+    margin-bottom: 0;
+}
+
+.feature-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 9px;
+    color: var(--t);
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.feature-head span {
+    flex: 1;
+    color: var(--t);
+    font-weight: 500;
+}
+
+.feature-head strong {
+    flex-shrink: 0;
+    min-width: 60px;
+    color: #102a43;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: right;
+}
+
+.track {
+    position: relative;
+    width: 100%;
+    height: 12px;
+    overflow: hidden;
+    background: #e2e6eb;
+    border-radius: 999px;
+}
+
+.fill {
+    height: 100%;
+    min-width: 2px;
+    background: linear-gradient(
+        90deg,
+        #2a9d8f 0%,
+        #4aa092 30%,
+        #c18468 70%,
+        #e76f51 100%
+    );
+    border-radius: 999px;
+    transition:
+        width 0.6s ease,
+        filter 0.2s ease;
+}
+
+.feature:hover .fill {
+    filter: brightness(1.06);
+}
+
+.feature:hover .feature-head span {
+    color: var(--primary);
+}
+@media(max-width:1050px){.selection,.summary{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.selection,.summary,.details{grid-template-columns:1fr}}
+</style></head><body><header><h1>Global Peril Diagnostics</h1><p>Property-level peril risk scoring demonstration</p><div class="badge">Synthetic Data - Demonstration Version 0.2</div></header><main>
+<section class="panel"><h2>Select an Asset</h2><div class="selection">
+<div><label>Peril</label><select id="peril"><option value="">Select a peril</option><option value="wildfire">Wildfire</option><option disabled>Earthquake - Coming Soon</option><option disabled>Flood - Coming Soon</option></select></div>
+<div><label>Client</label><select id="client" disabled><option value="">Select a client</option></select></div>
+<div><label>Asset</label><select id="asset" disabled><option value="">Select an asset</option></select></div>
+<div><button id="calc" disabled>Calculate Peril Risk Scores</button></div></div><div id="msg" class="message hidden"></div></section>
+<section id="results" class="hidden"><div class="summary">
+<div class="card"><div class="label">Asset</div><div id="assetVal" class="value"></div></div><div class="card"><div class="label">Client</div><div id="clientVal" class="value"></div></div>
+<div class="card"><span class="info">!</span><div class="tooltip" id="hazTip"></div><div class="label">Hazard Score</div><div id="hazVal" class="value"></div></div>
+<div class="card"><span class="info">!</span><div class="tooltip" id="vulTip"></div><div class="label">Vulnerability Score</div><div id="vulVal" class="value"></div></div>
+<div class="card"><span class="info">!</span><div class="tooltip" id="riskTip"></div><div class="label">Overall Risk Score</div><div id="riskVal" class="value"></div></div>
+<div class="card"><div class="label">Risk Band</div><span id="band" class="pill"></span></div></div>
+<div class="details"><article class="panel"><h2>Asset Information</h2><div id="assetInfo"></div></article><article class="panel"><h2>Top Hazard Drivers</h2><div id="drivers"></div></article></div>
+<div class="details"><article class="panel"><h2>Wildfire Hazard Features</h2><div id="hazardFeatureDetails"></div></article><article class="panel"><h2>Weighted Contributions</h2><div id="weightedContributionDetails"></div></article></div><article class="panel" style="margin-top:20px"><h2>Top 3 Highest-Risk Assets for Selected Client</h2><div id="topAssets"></div></article>
+<div class="formula"><strong>Current POC logic:</strong> Hazard and vulnerability scores use transparent demonstration assumptions. Overall risk combines 65% hazard and 35% vulnerability, then applies the selected asset's business-criticality multiplier.</div><div class="disclaimer">Synthetic demonstration only. Scores, mappings, weights, multipliers and bands require expert review and calibration before production use.</div></section></main>
+<script>
+const $=id=>document.getElementById(id), peril=$('peril'),client=$('client'),asset=$('asset'),calc=$('calc'),results=$('results'),msg=$('msg');
+function reset(after){if(after==='peril'){client.value='';client.disabled=true}asset.innerHTML='<option value="">Select an asset</option>';asset.disabled=true;calc.disabled=true;results.classList.add('hidden')}
+function detail(k,v){return `<div class="detail"><span>${k}</span><strong>${v}</strong></div>`}function nice(s){return s.replaceAll('_',' ').replace(/\w/g,c=>c.toUpperCase())}
+async function loadClients(){const r=await fetch('/api/clients'),d=await r.json();client.innerHTML='<option value="">Select a client</option>';d.clients.forEach(x=>client.add(new Option(x,x)))}
+peril.onchange=async()=>{reset('peril');if(peril.value==='wildfire'){await loadClients();client.disabled=false}};
+client.onchange=async()=>{reset('client');if(!client.value)return;const r=await fetch(`/api/clients/${encodeURIComponent(client.value)}/assets`),d=await r.json();d.assets.forEach(x=>asset.add(new Option(`${x.Asset_ID} | Criticality: ${x.Business_Criticality} | TIV: $${x.TIV_USD_Million}M`,x.Asset_ID)));asset.disabled=false};
+asset.onchange=()=>{calc.disabled=!asset.value;results.classList.add('hidden')};
+function featureBar(label,value,maxValue=100){const n=Number(value)||0,pct=Math.max(0,Math.min((n/maxValue)*100,100));return `<div class="feature"><div class="feature-head"><span>${label}</span><strong>${n.toFixed(2)}</strong></div><div class="track"><div class="fill" style="width:${pct}%"></div></div></div>`}
+calc.onclick=async()=>{try{calc.disabled=true;msg.classList.add('hidden');const [s,t]=await Promise.all([fetch(`/api/assets/${asset.value}/scores?peril=${peril.value}`),fetch(`/api/clients/${encodeURIComponent(client.value)}/top-risk-assets?peril=${peril.value}`)]);if(!s.ok||!t.ok)throw new Error('Unable to calculate scores.');const d=await s.json(),top=await t.json();$('assetVal').textContent=d.asset_id;$('clientVal').textContent=d.client;$('hazVal').textContent=d.hazard_score.toFixed(2)+' / 100';$('vulVal').textContent=d.vulnerability_score.toFixed(2)+' / 100';$('riskVal').textContent=d.overall_risk_score.toFixed(2)+' / 100';$('band').textContent=d.risk_band;$('band').className='pill risk-'+d.risk_band.toLowerCase();$('hazTip').innerHTML='Hazard = 45% Burn Probability + 20% Fire History + 15% Slope + 10% Fuel Load + 10% Response Risk.<br><br>Selected score: '+d.hazard_score.toFixed(2);$('vulTip').innerHTML='Vulnerability = 40% Construction + 25% Occupancy + 35% Building Age.<br><br>Selected score: '+d.vulnerability_score.toFixed(2);$('riskTip').innerHTML=d.overall_formula+'<br><br>Base: '+d.base_risk_score.toFixed(2)+'; Criticality multiplier: '+d.business_criticality_multiplier+'; Final: '+d.overall_risk_score.toFixed(2);$('assetInfo').innerHTML=[detail('Peril',d.peril),detail('Latitude',d.latitude),detail('Longitude',d.longitude),detail('TIV','$'+d.tiv_usd_million+' million'),detail('Business Criticality',d.business_criticality),detail('Occupancy',d.occupancy),detail('Construction',d.construction_type),detail('Year Built',d.year_built)].join('');$('drivers').innerHTML=d.top_drivers.map((x,i)=>`<div class="driver"><span><span class="rank">${i+1}</span>${nice(x)}</span><strong>${d.weighted_contributions[x].toFixed(2)} points</strong></div>`).join('');const hazardLabels={burn_probability:'Burn Probability',fire_history:'Fire History',slope_score:'Slope Score',fuel_load:'Fuel Load',response_score:'Response Capability'};$('hazardFeatureDetails').innerHTML=Object.entries(d.hazard_features).map(([k,v])=>featureBar(hazardLabels[k]||nice(k),v,100)).join('');const maxes={Burn_Probability:45,Fire_History:20,Slope_Score:15,Fuel_Load:10,Response_Risk_Score:10};$('weightedContributionDetails').innerHTML=Object.entries(d.weighted_contributions).map(([k,v])=>featureBar(nice(k),v,maxes[k]||100)).join('');$('topAssets').innerHTML='<table class="top-table"><thead><tr><th>Rank</th><th>Asset</th><th>Criticality</th><th>Hazard</th><th>Vulnerability</th><th>Overall</th><th>Band</th></tr></thead><tbody>'+top.assets.map(x=>`<tr><td>${x.rank}</td><td>${x.asset_id}</td><td>${x.business_criticality}</td><td>${x.hazard_score.toFixed(2)}</td><td>${x.vulnerability_score.toFixed(2)}</td><td><strong>${x.overall_risk_score.toFixed(2)}</strong></td><td>${x.risk_band}</td></tr>`).join('')+'</tbody></table>';results.classList.remove('hidden');results.scrollIntoView({behavior:'smooth'})}catch(e){msg.textContent=e.message;msg.classList.remove('hidden')}finally{calc.disabled=!asset.value}};
+</script></body></html>

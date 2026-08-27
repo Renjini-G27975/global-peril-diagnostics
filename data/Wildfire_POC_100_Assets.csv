@@ -1,0 +1,101 @@
+Asset_ID,Client,Latitude,Longitude,TIV_USD_Million,Business_Criticality,Occupancy,Construction_Type,Year_Built
+A001,Client_A,34.1,-118.2,5,High,Warehouse,Masonry,1998
+A002,Client_A,34.101,-118.201,8,Medium,Office,Steel,2005
+A003,Client_A,34.102,-118.202,3,Low,Retail,Wood,2015
+A004,Client_A,34.103,-118.203,12,High,Manufacturing,Concrete,1992
+A005,Client_A,34.104,-118.204,7,Medium,Warehouse,Masonry,2001
+A006,Client_A,34.105,-118.205,15,High,Data Center,Concrete,2020
+A007,Client_A,34.106,-118.206,4,Low,Retail,Wood,2018
+A008,Client_A,34.107,-118.207,6,Medium,Office,Steel,2010
+A009,Client_A,34.108,-118.208,10,High,Manufacturing,Concrete,1995
+A010,Client_A,34.109,-118.209,2,Low,Warehouse,Masonry,2016
+A011,Client_A,34.11,-118.21,9,Medium,Office,Steel,2007
+A012,Client_A,34.111,-118.211,11,High,Manufacturing,Concrete,1990
+A013,Client_A,34.112,-118.212,5,Medium,Retail,Wood,2013
+A014,Client_A,34.113,-118.213,14,High,Data Center,Concrete,2021
+A015,Client_A,34.114,-118.214,6,Low,Warehouse,Masonry,2009
+A016,Client_A,34.115,-118.215,8,Medium,Office,Steel,2011
+A017,Client_A,34.116,-118.216,13,High,Manufacturing,Concrete,1997
+A018,Client_A,34.117,-118.217,4,Low,Retail,Wood,2017
+A019,Client_A,34.118,-118.218,7,Medium,Warehouse,Masonry,2003
+A020,Client_A,34.119,-118.219,16,High,Data Center,Concrete,2022
+A021,Client_B,34.22,-118.32,5,High,Warehouse,Masonry,1998
+A022,Client_B,34.221,-118.321,8,Medium,Office,Steel,2005
+A023,Client_B,34.222,-118.322,3,Low,Retail,Wood,2015
+A024,Client_B,34.223,-118.323,12,High,Manufacturing,Concrete,1992
+A025,Client_B,34.224,-118.324,7,Medium,Warehouse,Masonry,2001
+A026,Client_B,34.225,-118.325,15,High,Data Center,Concrete,2020
+A027,Client_B,34.226,-118.326,4,Low,Retail,Wood,2018
+A028,Client_B,34.227,-118.327,6,Medium,Office,Steel,2010
+A029,Client_B,34.228,-118.328,10,High,Manufacturing,Concrete,1995
+A030,Client_B,34.229,-118.329,2,Low,Warehouse,Masonry,2016
+A031,Client_B,34.23,-118.33,9,Medium,Office,Steel,2007
+A032,Client_B,34.231,-118.331,11,High,Manufacturing,Concrete,1990
+A033,Client_B,34.232,-118.332,5,Medium,Retail,Wood,2013
+A034,Client_B,34.233,-118.333,14,High,Data Center,Concrete,2021
+A035,Client_B,34.234,-118.334,6,Low,Warehouse,Masonry,2009
+A036,Client_B,34.235,-118.335,8,Medium,Office,Steel,2011
+A037,Client_B,34.236,-118.336,13,High,Manufacturing,Concrete,1997
+A038,Client_B,34.237,-118.337,4,Low,Retail,Wood,2017
+A039,Client_B,34.238,-118.338,7,Medium,Warehouse,Masonry,2003
+A040,Client_B,34.239,-118.339,16,High,Data Center,Concrete,2022
+A041,Client_C,34.34,-118.44,5,High,Warehouse,Masonry,1998
+A042,Client_C,34.341,-118.441,8,Medium,Office,Steel,2005
+A043,Client_C,34.342,-118.442,3,Low,Retail,Wood,2015
+A044,Client_C,34.343,-118.443,12,High,Manufacturing,Concrete,1992
+A045,Client_C,34.344,-118.444,7,Medium,Warehouse,Masonry,2001
+A046,Client_C,34.345,-118.445,15,High,Data Center,Concrete,2020
+A047,Client_C,34.346,-118.446,4,Low,Retail,Wood,2018
+A048,Client_C,34.347,-118.447,6,Medium,Office,Steel,2010
+A049,Client_C,34.348,-118.448,10,High,Manufacturing,Concrete,1995
+A050,Client_C,34.349,-118.449,2,Low,Warehouse,Masonry,2016
+A051,Client_C,34.35,-118.45,9,Medium,Office,Steel,2007
+A052,Client_C,34.351,-118.451,11,High,Manufacturing,Concrete,1990
+A053,Client_C,34.352,-118.452,5,Medium,Retail,Wood,2013
+A054,Client_C,34.353,-118.453,14,High,Data Center,Concrete,2021
+A055,Client_C,34.354,-118.454,6,Low,Warehouse,Masonry,2009
+A056,Client_C,34.355,-118.455,8,Medium,Office,Steel,2011
+A057,Client_C,34.356,-118.456,13,High,Manufacturing,Concrete,1997
+A058,Client_C,34.357,-118.457,4,Low,Retail,Wood,2017
+A059,Client_C,34.358,-118.458,7,Medium,Warehouse,Masonry,2003
+A060,Client_C,34.359,-118.459,16,High,Data Center,Concrete,2022
+A061,Client_D,34.46,-118.56,5,High,Warehouse,Masonry,1998
+A062,Client_D,34.461,-118.561,8,Medium,Office,Steel,2005
+A063,Client_D,34.462,-118.562,3,Low,Retail,Wood,2015
+A064,Client_D,34.463,-118.563,12,High,Manufacturing,Concrete,1992
+A065,Client_D,34.464,-118.564,7,Medium,Warehouse,Masonry,2001
+A066,Client_D,34.465,-118.565,15,High,Data Center,Concrete,2020
+A067,Client_D,34.466,-118.566,4,Low,Retail,Wood,2018
+A068,Client_D,34.467,-118.567,6,Medium,Office,Steel,2010
+A069,Client_D,34.468,-118.568,10,High,Manufacturing,Concrete,1995
+A070,Client_D,34.469,-118.569,2,Low,Warehouse,Masonry,2016
+A071,Client_D,34.47,-118.57,9,Medium,Office,Steel,2007
+A072,Client_D,34.471,-118.571,11,High,Manufacturing,Concrete,1990
+A073,Client_D,34.472,-118.572,5,Medium,Retail,Wood,2013
+A074,Client_D,34.473,-118.573,14,High,Data Center,Concrete,2021
+A075,Client_D,34.474,-118.574,6,Low,Warehouse,Masonry,2009
+A076,Client_D,34.475,-118.575,8,Medium,Office,Steel,2011
+A077,Client_D,34.476,-118.576,13,High,Manufacturing,Concrete,1997
+A078,Client_D,34.477,-118.577,4,Low,Retail,Wood,2017
+A079,Client_D,34.478,-118.578,7,Medium,Warehouse,Masonry,2003
+A080,Client_D,34.479,-118.579,16,High,Data Center,Concrete,2022
+A081,Client_E,34.58,-118.68,5,High,Warehouse,Masonry,1998
+A082,Client_E,34.581,-118.681,8,Medium,Office,Steel,2005
+A083,Client_E,34.582,-118.682,3,Low,Retail,Wood,2015
+A084,Client_E,34.583,-118.683,12,High,Manufacturing,Concrete,1992
+A085,Client_E,34.584,-118.684,7,Medium,Warehouse,Masonry,2001
+A086,Client_E,34.585,-118.685,15,High,Data Center,Concrete,2020
+A087,Client_E,34.586,-118.686,4,Low,Retail,Wood,2018
+A088,Client_E,34.587,-118.687,6,Medium,Office,Steel,2010
+A089,Client_E,34.588,-118.688,10,High,Manufacturing,Concrete,1995
+A090,Client_E,34.589,-118.689,2,Low,Warehouse,Masonry,2016
+A091,Client_E,34.59,-118.69,9,Medium,Office,Steel,2007
+A092,Client_E,34.591,-118.691,11,High,Manufacturing,Concrete,1990
+A093,Client_E,34.592,-118.692,5,Medium,Retail,Wood,2013
+A094,Client_E,34.593,-118.693,14,High,Data Center,Concrete,2021
+A095,Client_E,34.594,-118.694,6,Low,Warehouse,Masonry,2009
+A096,Client_E,34.595,-118.695,8,Medium,Office,Steel,2011
+A097,Client_E,34.596,-118.696,13,High,Manufacturing,Concrete,1997
+A098,Client_E,34.597,-118.697,4,Low,Retail,Wood,2017
+A099,Client_E,34.598,-118.698,7,Medium,Warehouse,Masonry,2003
+A100,Client_E,34.599,-118.699,16,High,Data Center,Concrete,2022
